@@ -22,7 +22,7 @@ public class TeleOp extends LinearOpMode {
     // ===================== HARDWARE =====================
     private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
     private DcMotor turnTable, intake, shooter, intake2;
-    private Servo servo;
+    private Servo servo, servo2, servo3;
     private IMU imu;
     private Limelight3A limelight;
 
@@ -81,19 +81,23 @@ public class TeleOp extends LinearOpMode {
         limelight.stop();
     }
 
+
     // =============================()INIT()======================================
     private void initHardware() {
-        limelight = hardwareMap.get(Limelight3A.class, "limelights");
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(1);
 
-        frontLeftMotor = hardwareMap.get(DcMotor.class, "fLM");
-        backLeftMotor = hardwareMap.get(DcMotor.class, "bLM");
-        frontRightMotor = hardwareMap.get(DcMotor.class, "fRM");
-        backRightMotor = hardwareMap.get(DcMotor.class, "bRM");
-        turnTable = hardwareMap.get(DcMotor.class, "turn_Table");
+        frontLeftMotor = hardwareMap.get(DcMotor.class, "fLM");   //0
+        backLeftMotor = hardwareMap.get(DcMotor.class, "bLM");    //1
+        frontRightMotor = hardwareMap.get(DcMotor.class, "fRM");  //2
+        backRightMotor = hardwareMap.get(DcMotor.class, "bRM");   //3
+        turnTable = hardwareMap.get(DcMotor.class, "turn_Table"); //
         intake = hardwareMap.get(DcMotor.class, "intake");
+        intake2 = hardwareMap.get(DcMotor.class,"intake2");
         shooter = hardwareMap.get(DcMotor.class, "shooty");
         servo = hardwareMap.get(Servo.class, "servo");
+        servo2 = hardwareMap.get(Servo.class, "servo2");
+        servo3 = hardwareMap.get(Servo.class, "servo3");
 
         frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -136,7 +140,7 @@ public class TeleOp extends LinearOpMode {
     }
 
     // =======()INTAKE()=======()INTAKE()=======()INTAKE()=======()INTAKE()=======()INTAKE()=======()INTAKE()=======
-    {
+   {
         if (gamepad1.dpad_down && !lastintakevar) {
             // Toggle the state
             if (intakevar == 0) {
@@ -194,13 +198,10 @@ public class TeleOp extends LinearOpMode {
 
             telemetry.addData("Turret", "TRACKING tag %d", target.getFiducialId());
             telemetry.addData("tx (deg)", "%.2f", tx);
-            telemetry.addData("Distance", "%.3f", limelightDistance);
-            telemetry.addData("Predicted velocity", "%.1f", predictedVelocity);
 
         } else if (tracking && lostTimer.seconds() < LOST_GRACE_SEC) {
-            // ---------- BRIEF DROPOUT: hold still ----------
+
             power = 0;
-            telemetry.addData("Turret", "HOLDING (tag lost %.2fs)", lostTimer.seconds());
 
         } else {
             // ---------- SEARCHING ----------
@@ -224,8 +225,6 @@ public class TeleOp extends LinearOpMode {
         }
 
         turnTable.setPower(power);
-        telemetry.addData("Turret pos (ticks)", pos);
-        telemetry.addData("Turret power", "%.2f", power);
     }
 
     // =======()MECANUMDRIVE()=======()MECANUMDRIVE()=======()MECANUMDRIVE()=======()MECANUMDRIVE()=======()MECANUMDRIVE()=======

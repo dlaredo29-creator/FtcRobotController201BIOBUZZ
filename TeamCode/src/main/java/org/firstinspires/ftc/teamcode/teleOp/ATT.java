@@ -27,7 +27,7 @@ public class ATT extends OpMode {
 
     @Override
     public void init() {
-        limelights = hardwareMap.get(Limelight3A.class, "limelights");
+        limelights = hardwareMap.get(Limelight3A.class, "limelight");
         imu = hardwareMap.get(IMU.class, "imu");
         turnTable = hardwareMap.get(DcMotor.class, "turn_Table");
         turnTable.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);

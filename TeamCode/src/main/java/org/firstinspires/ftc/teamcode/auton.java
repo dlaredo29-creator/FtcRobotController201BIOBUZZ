@@ -26,10 +26,10 @@ public class auton extends OpMode {
         time = new ElapsedTime();
 
         //intake = hardwareMap.get(DcMotor.class, "intake");
-        frontLeftMotor = hardwareMap.get(DcMotor.class, "fLW");
-        frontRightMotor = hardwareMap.get(DcMotor.class, "fRW");
-        backLeftMotor = hardwareMap.get(DcMotor.class, "bLW");
-        backRightMotor = hardwareMap.get(DcMotor.class, "bRW");
+        frontLeftMotor = hardwareMap.get(DcMotor.class, "fLM");
+        frontRightMotor = hardwareMap.get(DcMotor.class, "fRM");
+        backLeftMotor = hardwareMap.get(DcMotor.class, "bLM");
+        backRightMotor = hardwareMap.get(DcMotor.class, "bRM");
 
         frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -62,7 +62,11 @@ public class auton extends OpMode {
 
         double maxPower = Math.max(Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower)), Math.max(Math.abs(backLeftPower), Math.abs(backRightPower)));
 
-        if (maxPower > 1.0) {frontLeftPower /= maxPower;frontRightPower /= maxPower;backLeftPower /= maxPower;backRightPower /= maxPower;
+        if (maxPower > 1.0) {
+            frontLeftPower /= maxPower;
+            frontRightPower /= maxPower;
+            backLeftPower /= maxPower;
+            backRightPower /= maxPower;
         }
 
         frontLeftMotor.setPower(frontLeftPower);
@@ -84,6 +88,18 @@ public class auton extends OpMode {
 
     @Override
     public void loop() {
+        resetRuntime();
+        if (time.seconds() >= 10.0) ;
+        frontRightMotor.setPower(.5);
+        frontLeftMotor.setPower(.5);
+        backLeftMotor.setPower(.5);
+        backRightMotor.setPower(.5);
+        telemetry.update();
+        if (time.seconds() >= 15.0);
+        frontRightMotor.setPower(0);
+        frontLeftMotor.setPower(0);
+        backLeftMotor.setPower(0);
+        backRightMotor.setPower(0);
 
     }
 }

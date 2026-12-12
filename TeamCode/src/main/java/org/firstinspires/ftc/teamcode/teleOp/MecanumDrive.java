@@ -23,10 +23,10 @@ public class MecanumDrive extends OpMode {
     public void init() {
 
         //intake = hardwareMap.get(DcMotor.class, "intake");
-        frontLeftMotor = hardwareMap.get(DcMotor.class, "fLW");
-        frontRightMotor = hardwareMap.get(DcMotor.class, "fRW");
-        backLeftMotor = hardwareMap.get(DcMotor.class, "bLW");
-        backRightMotor = hardwareMap.get(DcMotor.class, "bRW");
+        frontLeftMotor = hardwareMap.get(DcMotor.class, "fLM");
+        frontRightMotor = hardwareMap.get(DcMotor.class, "fRM");
+        backLeftMotor = hardwareMap.get(DcMotor.class, "bLM");
+        backRightMotor = hardwareMap.get(DcMotor.class, "bRM");
 
         frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -89,7 +89,7 @@ if (gamepad1.dpad_left) {
     intake.setPower(0);
 }
 */
-        double forward = -gamepad1.left_stick_y;
+         double forward = -gamepad1.left_stick_y;
         double strafe = gamepad1.left_stick_x;
         double rotate = gamepad1.right_stick_x;
 
